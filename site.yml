@@ -1,0 +1,21 @@
+---
+- name: Configure alpha & beta (users + ssh)
+  hosts: alpha_beta
+  become: true
+  vars:
+    gamma_username: gamma
+    gamma_password_plain: "delta"
+  roles:
+    - role: user_gamma
+      tags: ['users']
+    - role: ssh_hardening
+      tags: ['ssh']
+
+- name: Configure pie & tau (docker + stack)
+  hosts: pie_tau
+  become: true
+  roles:
+    - role: docker_host
+      tags: ['docker']
+    - role: deploy_stack
+      tags: ['stack']
